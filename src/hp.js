@@ -352,10 +352,10 @@ function lembarHTML(jenis) {
       <ol class="daftar-langkah">
         <li><span class="no">1</span><span>Tambah air bersih ke bak. Cara cepat: nyalakan pompa air bersih 30 detik.</span></li>
         <li><span class="no">2</span><span>Tunggu 15 menit supaya air tercampur, lalu lihat lagi angka pH.</span></li>
-        <li><span class="no">3</span><span>Kalau pH masih di atas 6,8, ulangi sekali lagi dengan air bersih 10 detik.</span></li>
+        <li><span class="no">3</span><span>Kalau pH masih di atas 6,8, teteskan cairan pH down sedikit-sedikit secara manual.</span></li>
       </ol>
       <button class="apa-itu" id="hp-apa-itu" aria-expanded="false">${ikon('bantuan')}Apa itu pH?</button>
-      <p class="penjelasan-istilah" id="hp-istilah" hidden>pH adalah angka keasaman air. Sayur hidroponik paling mudah menyerap pupuk kalau pH-nya antara 5,5 dan 6,8.</p>
+      <p class="penjelasan-istilah" id="hp-istilah" hidden>pH adalah angka keasaman air. Sayur hidroponik paling mudah menyerap pupuk kalau pH-nya antara 5,5 dan 6,8. AgroSync memantau pH; menyesuaikannya dilakukan manual.</p>
       <button class="btn-isi" id="hp-ke-pompa">${ikon('tetes')}Buka pengaturan pompa</button>
       <button class="btn-garis" data-tutup-lembar>Tutup</button>`;
   }
