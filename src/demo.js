@@ -17,7 +17,7 @@ const S = {
   foto: { lubang: null, status: null },
   kamera: null, panenSorot: false, siA: 'sembunyi', semanggi: 'lambai', fokus: 'umum',
   panduan: (() => { try { return localStorage.getItem('agrosync-panduan') !== 'mati'; } catch (_) { return true; } })(),
-  pov: 'keduanya', pip: false, mode3d: 'webgl',
+  pov: 'keduanya', pip: false, mode3d: 'webgl', kebunBesar: false, sudutKebun: 'kanan-bawah', sudutAktif: 'kanan-bawah',
 };
 
 /* ------------------------------------------------------------ Penjadwal render, animasi angka, timer */
@@ -311,7 +311,7 @@ function terbangkanFoto() {
 /* ------------------------------------------------------------ Panel penjelasan & stepper */
 function renderPenjelasan() {
   const a = adeganSekarang(), l = langkahSekarang(), selesai = !l;
-  document.getElementById('pj-judul').textContent = `Langkah ${S.adegan} dari 5 · ${a.nama}`;
+  document.getElementById('pj-judul').innerHTML = `<span class="pj-no">Langkah ${S.adegan} dari 5 · </span>${a.nama}`;
   const ajak = document.getElementById('pj-ajak');
   let teksAjak = selesai ? (S.adegan < 5 ? 'Sip, langkah ini beres. Lanjut kapan pun kamu siap.' : 'Demo selesai! Kebunmu sehat, airnya penuh, dan ada 5 tanaman siap dipetik.') : l.ajak;
   const hpTersembunyi = innerWidth < 900 && S.pov === 'kebun' && !S.pip;
@@ -333,7 +333,9 @@ function renderPenjelasan() {
   const sim = document.getElementById('btn-simulasi');
   if (sim) sim.classList.toggle('ketuk-sini', S.panduan && !selesai && l.tunggu === 'simulasi');
   const tp = document.getElementById('pj-panduan');
-  tp.innerHTML = S.panduan ? `${ikon('chevKanan')}Lewati tutorial` : `${ikon('tangan')}Pakai panduan`;
+  tp.innerHTML = S.panduan ? `${ikon('chevKanan')}<span class="teks-panjang">Lewati tutorial</span><span class="teks-pendek">Lewati</span>` : `${ikon('tangan')}<span class="teks-panjang">Pakai panduan</span><span class="teks-pendek">Panduan</span>`;
+  document.getElementById('langkah-mundur').disabled = S.adegan <= 1;
+  document.getElementById('langkah-maju').disabled = S.adegan >= 5;
   document.querySelectorAll('#stepper button').forEach((b) => {
     const n = +b.dataset.adegan;
     if (n === S.adegan) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
@@ -359,6 +361,7 @@ function targetPenunjuk() {
   const hpTersembunyi = innerWidth < 900 && S.pov === 'kebun' && !S.pip;
   if (hpTersembunyi && petunjukAktif()) { const b = document.querySelector('#pj-aksi [data-aksi="tampil-hp"]'); if (b) return { el: b, teks: 'Tampilkan handphone', tangan: true }; }
   const teks = PENDEK[l.tunggu] || l.ajak;
+  if (S.kebunBesar && l.target) return { el: document.getElementById('kebun-kecilkan'), teks: 'Kembali ke aplikasi', tangan: true };
   if (!l.target) return { el: document.getElementById(S.pov === 'hp' && innerWidth < 900 ? 'panel-hp' : 'panel-kebun'), teks, tangan: false };
   let el;
   if (l.target.startsWith('lubang:')) el = (S.layar === 'beranda' && !S.lembar && !S.dialog) ? document.querySelector(`#kebun-hp .lubang-ketuk[data-n="${l.target.split(':')[1]}"]`) : null;
@@ -413,7 +416,7 @@ function pasangPenunjuk() {
       tangan.style.transform = `translate(${x - 13}px, ${y - 3}px)`;
       riak.style.transform = `translate(${x}px, ${y}px)`;
       by = r.top - 10;
-    } else { x = r.left + r.width / 2; by = Math.max(r.top + 64, 120); }
+    } else { x = r.left + r.width / 2; by = r.height < 300 ? r.top - 8 : Math.max(r.top + 64, 120); } // jendela kebun mini: gelembung di atasnya
     const w = gel.offsetWidth || 120, bx = Math.min(Math.max(x, w / 2 + 10), innerWidth - w / 2 - 10);
     const bawah = by < 110;
     gel.classList.toggle('bawah', bawah);
@@ -554,7 +557,11 @@ function renderDatar() {
 function aturTataLetak() {
   const panggung = document.getElementById('panggung'), panelHp = document.getElementById('panel-hp'), panelKebun = document.getElementById('panel-kebun');
   const desktop = innerWidth >= 900;
+  if (!desktop) { S.pov = 'keduanya'; S.pip = false; }
   panggung.dataset.pov = desktop ? 'keduanya' : S.pov;
+  panggung.classList.toggle('seluler', !desktop);
+  if (desktop) S.kebunBesar = false;
+  panggung.classList.toggle('kebun-besar', S.kebunBesar);
   const pip = !desktop && S.pov === 'kebun' && S.pip;
   panggung.classList.toggle('pip', pip);
   const perbesar = document.getElementById('perbesar-hp');
@@ -565,20 +572,150 @@ function aturTataLetak() {
     s = Math.max(.68, Math.min(.82, (innerHeight - 120) / 788));
     panelKebun.style.minHeight = `${Math.round(788 * s)}px`;
     panelHp.style.cssText = '';
-  } else if (pip) {
-    s = .3;
-    panelKebun.style.minHeight = '';
-    panelHp.style.cssText = `right:${10}px;top:${panelKebun.offsetTop + panelKebun.offsetHeight - 788 * s - 10}px;width:auto`;
+    panggung.style.removeProperty('--tinggi-panggung');
+    panggung.classList.remove('kebun-samping');
   } else {
+    // Muat satu layar: tinggi layar (svh, tidak berubah saat bilah alamat muncul/hilang)
+    // dikurangi navigasi situs dan bilah langkah. Tidak lebih kecil dari .72 supaya tombol tetap mudah dipencet.
     panelKebun.style.minHeight = '';
     panelHp.style.cssText = '';
-    s = Math.min(.92, (panggung.clientWidth) / 384);
+    const tinggiLayar = tinggiSvh(), nav = document.getElementById('atas')?.offsetHeight || 64;
+    const bawah = document.querySelector('.demo-bawah')?.offsetHeight || 120;
+    const lebar = panggung.clientWidth, tersedia = tinggiLayar - nav - bawah - 30;
+    s = Math.min(lebar / 360, Math.max(.72, Math.min(tersedia / TINGGI_HP_SELULER, 1.1)));
+    panggung.style.setProperty('--tinggi-hp', `${TINGGI_HP_SELULER}px`);
+    panggung.style.setProperty('--potong-atas', `${POTONG_ATAS_HP}px`);
+    panggung.style.setProperty('--tinggi-panggung', `${Math.round(TINGGI_HP_SELULER * s)}px`);
+    // Tablet: cukup ruang di samping layar aplikasi, kebun tampil penuh di kanan (bukan jendela mini).
+    const samping = lebar - 360 * s >= 280;
+    if (samping) S.kebunBesar = false;
+    panggung.classList.toggle('kebun-samping', samping);
+    panggung.classList.toggle('kebun-besar', S.kebunBesar);
   }
   panelHp.style.setProperty('--s', s.toFixed(3));
+  panggung.style.setProperty('--s', s.toFixed(3));
+  if (!desktop) aturKebunMini(true);
+  else ['--mini-x', '--mini-y', '--mini-w', '--mini-h'].forEach((k) => panelKebun.style.removeProperty(k));
   document.querySelectorAll('.pov-toggle button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pov === S.pov)));
   document.getElementById('saklar-pip').setAttribute('aria-pressed', String(S.pip));
   document.getElementById('saklar-pip').style.display = !desktop && S.pov === 'kebun' ? 'inline-flex' : '';
   renderPenjelasan();
+}
+
+// Di HP: status bar tiruan (34 px) dipotong karena HP pengunjung sudah punya sendiri.
+const POTONG_ATAS_HP = 34, TINGGI_HP_SELULER = 764 - POTONG_ATAS_HP;
+let ukurSvh = null;
+function tinggiSvh() {
+  if (!ukurSvh) {
+    ukurSvh = document.createElement('div');
+    ukurSvh.setAttribute('aria-hidden', 'true');
+    ukurSvh.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(ukurSvh);
+  }
+  return ukurSvh.offsetHeight || innerHeight;
+}
+
+/* ------------------------------------------------------------ Jendela kebun mini (HP) */
+const SUDUT_MINI = ['kanan-bawah', 'kanan-atas', 'kiri-bawah', 'kiri-atas'];
+function kotakMini(sudut) {
+  // Kotak jendela mini (relatif ke panggung) untuk satu sudut layar aplikasi.
+  const panggung = document.getElementById('panggung'), luar = document.getElementById('hp-luar');
+  const pr = panggung.getBoundingClientRect(), hr = luar.getBoundingClientRect();
+  const kiri = hr.left - pr.left, atas = hr.top - pr.top, kanan = kiri + hr.width, bawahHp = atas + hr.height;
+  const sisa = pr.width - kanan;
+  // Tablet: kebun mengisi ruang di samping layar aplikasi, setinggi layarnya.
+  if (panggung.classList.contains('kebun-samping')) return { x: kanan + 16, y: atas, w: Math.round(sisa - 16), h: Math.round(hr.height), luar: true };
+  const w = Math.round(Math.max(120, Math.min(hr.width * .42, 180))), h = Math.round(w * .8), jarak = 8;
+  const x = sudut.startsWith('kanan') ? kanan - w - jarak : kiri + jarak;
+  // Pojok atas di bawah bar atas aplikasi (pilih kebun, lonceng, profil); pojok bawah di atas tombol bawah.
+  const s = hr.width / 360;
+  const y = sudut.endsWith('atas') ? atas + jarak + 50 * s : bawahHp - h - 118 * s;
+  return { x, y, w, h, luar: false };
+}
+function bersinggungan(a, b) { return a.x < b.right && a.x + a.w > b.left && a.y < b.bottom && a.y + a.h > b.top; }
+function aturKebunMini(paksa) {
+  const panggung = document.getElementById('panggung'), panel = document.getElementById('panel-kebun');
+  if (!panggung.classList.contains('seluler') || panel.classList.contains('diseret')) return;
+  if (panggung.classList.contains('kebun-samping')) {
+    const k = kotakMini('kanan-atas');
+    if (!paksa) return;
+    panel.style.setProperty('--mini-x', `${k.x}px`); panel.style.setProperty('--mini-y', `${k.y}px`);
+    panel.style.setProperty('--mini-w', `${k.w}px`); panel.style.setProperty('--mini-h', `${k.h}px`);
+    return;
+  }
+  // Hindari tombol yang sedang ditunjuk tutorial
+  let pilih = S.sudutKebun;
+  const t = S.panduan ? targetPenunjuk() : null;
+  const layar = document.getElementById('hp-layar');
+  if (t && t.tangan && layar.contains(t.el)) {
+    const pr = panggung.getBoundingClientRect(), r = t.el.getBoundingClientRect();
+    const target = { left: r.left - pr.left - 10, right: r.right - pr.left + 10, top: r.top - pr.top - 34, bottom: r.bottom - pr.top + 10 };
+    const urutan = [S.sudutKebun, ...SUDUT_MINI.filter((x) => x !== S.sudutKebun)];
+    pilih = urutan.find((u) => !bersinggungan(kotakMini(u), target)) || S.sudutKebun;
+  }
+  if (!paksa && pilih === S.sudutAktif) return;
+  S.sudutAktif = pilih;
+  const k = kotakMini(pilih);
+  panel.style.setProperty('--mini-x', `${Math.round(k.x)}px`);
+  panel.style.setProperty('--mini-y', `${Math.round(k.y)}px`);
+  panel.style.setProperty('--mini-w', `${k.w}px`);
+  panel.style.setProperty('--mini-h', `${k.h}px`);
+}
+function aturKebunBesar(besar) {
+  S.kebunBesar = besar;
+  document.getElementById('panggung').classList.toggle('kebun-besar', besar);
+  document.getElementById('kebun-perbesar').setAttribute('aria-expanded', String(besar));
+  narasi(besar ? 'Kebun diperbesar. Ketuk Kembali ke aplikasi untuk lanjut mencoba.' : 'Kembali ke aplikasi. Kebun tetap kelihatan di jendela kecil.');
+  if (besar) document.getElementById('kebun-kecilkan').focus({ preventScroll: true });
+}
+function pasangKebunMini() {
+  const panggung = document.getElementById('panggung'), panel = document.getElementById('panel-kebun'), tombol = document.getElementById('kebun-perbesar');
+  let mulai = null;
+  tombol.addEventListener('pointerdown', (e) => {
+    const pr = panggung.getBoundingClientRect(), kr = panel.getBoundingClientRect();
+    mulai = { x: e.clientX, y: e.clientY, dx: e.clientX - kr.left, dy: e.clientY - kr.top, pr, geser: false, id: e.pointerId };
+  });
+  tombol.addEventListener('pointermove', (e) => {
+    if (!mulai || e.pointerId !== mulai.id) return;
+    if (!mulai.geser && Math.hypot(e.clientX - mulai.x, e.clientY - mulai.y) < 8) return;
+    if (!mulai.geser) { mulai.geser = true; panel.classList.add('diseret'); try { tombol.setPointerCapture(e.pointerId); } catch (_) { /* tidak apa-apa */ } }
+    panel.style.setProperty('--mini-x', `${Math.round(e.clientX - mulai.pr.left - mulai.dx)}px`);
+    panel.style.setProperty('--mini-y', `${Math.round(e.clientY - mulai.pr.top - mulai.dy)}px`);
+  });
+  const lepas = (e) => {
+    if (!mulai) return;
+    const m = mulai; mulai = null;
+    if (!m.geser) return;
+    panel.classList.remove('diseret');
+    // Tempel ke sudut terdekat
+    const kr = panel.getBoundingClientRect(), cx = kr.left + kr.width / 2 - m.pr.left, cy = kr.top + kr.height / 2 - m.pr.top;
+    const luar = document.getElementById('hp-luar').getBoundingClientRect();
+    const tengahX = luar.left - m.pr.left + luar.width / 2, tengahY = luar.top - m.pr.top + luar.height / 2;
+    S.sudutKebun = `${cx > tengahX ? 'kanan' : 'kiri'}-${cy > tengahY ? 'bawah' : 'atas'}`;
+    tombol.dataset.barusanDiseret = '1';
+    setTimeout(() => { delete tombol.dataset.barusanDiseret; }, 50);
+    aturKebunMini(true);
+    if (e.type === 'pointercancel') return;
+  };
+  tombol.addEventListener('pointerup', lepas);
+  tombol.addEventListener('pointercancel', lepas);
+  tombol.addEventListener('click', () => { if (tombol.dataset.barusanDiseret) return; aturKebunBesar(true); });
+  document.getElementById('kebun-kecilkan').addEventListener('click', () => aturKebunBesar(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.kebunBesar) aturKebunBesar(false); });
+
+  // Jendela mini menyala saat kebun sedang bereaksi, dan menghindar dari tombol yang ditunjuk tutorial
+  setInterval(() => {
+    if (!panggung.classList.contains('seluler')) return;
+    panel.classList.toggle('bereaksi', !S.kebunBesar && !!(S.pompa.aktif || S.foto.status === 'memuat' || S.panenSorot));
+    aturKebunMini(false);
+  }, 300);
+}
+
+function pasangBilahLangkah() {
+  const ke = (n) => { if (n < 1 || n > 5) return; hentikanPutar(); mulaiAdegan(n); };
+  document.getElementById('langkah-mundur').addEventListener('click', () => ke(S.adegan - 1));
+  document.getElementById('langkah-maju').addEventListener('click', () => ke(S.adegan + 1));
+  document.getElementById('putar-mini').addEventListener('click', () => document.getElementById('putar').click());
 }
 
 /* ------------------------------------------------------------ Putar otomatis (±55 detik) */
@@ -623,6 +760,8 @@ function aturTombolPutar(aktif) {
   const b = document.getElementById('putar');
   b.setAttribute('aria-pressed', String(aktif));
   b.innerHTML = aktif ? `${ikon('jeda')}<span>Hentikan</span>` : `${ikon('putar')}<span>Putar otomatis</span>`;
+  const m = document.getElementById('putar-mini');
+  if (m) { m.setAttribute('aria-pressed', String(aktif)); m.setAttribute('aria-label', aktif ? 'Hentikan putar otomatis' : 'Putar otomatis'); m.innerHTML = ikon(aktif ? 'jeda' : 'putar'); }
 }
 
 /* ------------------------------------------------------------ Intro: maskot menyapa, menyatu jadi logo, lalu nongol lagi
@@ -1363,6 +1502,8 @@ function mulai() {
   pasangTema();
   pasangHadiah();
   pasangPenunjuk();
+  pasangKebunMini();
+  pasangBilahLangkah();
   if (karakterTersimpan) PEMANDU.setKarakter(karakterTersimpan);
   pasangObrolan();
   pasangWadah();
@@ -1401,7 +1542,7 @@ function mulai() {
   document.querySelectorAll('[data-ulang-demo]').forEach((a) => a.addEventListener('click', () => { S.selesai.clear(); mulaiAdegan(1); }));
   document.querySelectorAll('.tombol-goyang').forEach((b) => b.addEventListener('click', () => { const r = b.getBoundingClientRect(); percikDaun(r.left + r.width / 2, r.top + r.height / 2); }));
   // Sentuhan pengguna menghentikan putar otomatis
-  const henti = (e) => { if (!e.isTrusted || document.getElementById('putar').getAttribute('aria-pressed') !== 'true') return; if (e.target.closest && e.target.closest('#putar')) return; hentikanPutar(); };
+  const henti = (e) => { if (!e.isTrusted || document.getElementById('putar').getAttribute('aria-pressed') !== 'true') return; if (e.target.closest && e.target.closest('#putar, #putar-mini')) return; hentikanPutar(); };
   document.addEventListener('pointerdown', henti, true);
   document.addEventListener('keydown', henti, true);
 

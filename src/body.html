@@ -133,10 +133,14 @@
             <p id="info-manfaat"></p>
           </div>
           <div class="kilat" id="kilat"></div>
+          <button class="kebun-perbesar" id="kebun-perbesar" type="button" aria-label="Perbesar kebun. Geser untuk memindah jendela kebun."><span class="kebun-perbesar-label"><span data-ikon="daun"></span>Kebun<span data-ikon="perbesar"></span></span></button>
+          <button class="tombol tombol-utama tombol-kecil kebun-kecilkan" id="kebun-kecilkan" type="button"><span data-ikon="hp"></span>Kembali ke aplikasi</button>
         </div>
       </div>
 
       <div class="demo-bawah">
+        <div class="langkah-baris">
+        <button class="langkah-panah" id="langkah-mundur" type="button" aria-label="Langkah sebelumnya"><span data-ikon="chevKiri"></span></button>
         <ol class="stepper" id="stepper" aria-label="Langkah demo">
           <li><button type="button" data-adegan="1"><span class="no">1</span><span class="nm">Sehat</span><span class="bintang" aria-hidden="true"></span></button></li>
           <li><button type="button" data-adegan="2"><span class="no">2</span><span class="nm">Ada masalah</span><span class="bintang" aria-hidden="true"></span></button></li>
@@ -144,10 +148,12 @@
           <li><button type="button" data-adegan="4"><span class="no">4</span><span class="nm">Kamera</span><span class="bintang" aria-hidden="true"></span></button></li>
           <li><button type="button" data-adegan="5"><span class="no">5</span><span class="nm">Panen</span><span class="bintang" aria-hidden="true"></span></button></li>
         </ol>
+        <button class="langkah-panah" id="langkah-maju" type="button" aria-label="Langkah berikutnya"><span data-ikon="chevKanan"></span></button>
+        </div>
         <div class="penjelasan" id="penjelasan">
           <div class="baris-atas">
             <h3 id="pj-judul">Langkah 1 dari 5 · Kebun lagi sehat</h3>
-            <span class="pj-tombol"><button class="tombol tombol-kedua tombol-kecil" id="pj-panduan" type="button">Lewati tutorial</button><button class="tombol tombol-kedua tombol-kecil" id="pj-ulang" type="button"><span data-ikon="ulang"></span>Ulang</button></span>
+            <span class="pj-tombol"><button class="tombol tombol-kedua tombol-kecil" id="pj-panduan" type="button">Lewati tutorial</button><button class="tombol tombol-kedua tombol-kecil" id="pj-ulang" type="button" aria-label="Ulang langkah ini"><span data-ikon="ulang"></span><span class="teks-tombol">Ulang</span></button><button class="tombol tombol-kedua tombol-kecil putar-mini" id="putar-mini" type="button" aria-pressed="false" aria-label="Putar otomatis"><span data-ikon="putar"></span></button></span>
           </div>
           <p class="sr-only" id="pj-ajak"><span class="isi">Ketuk meteran pH di handphone, yuk.</span></p>
           <div class="sr-only">
