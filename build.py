@@ -11,8 +11,7 @@ def ke_style(t):
     # fill="var(--x)" -> style="fill:var(--x)" supaya didukung semua mesin browser
     return re.sub(r'(?<![\w-])(fill|stroke|stop-color)="(var\([^"]+\))"', r'style="\1:\2"', t)
 js = '\n'.join(ke_style(baca(n)) for n in ['art.js', 'hp.js', 'kebun3d.js', 'hadiah.js', 'demo.js'])
-VERSI = '2.6.1'  # versi aplikasi di dist/demo/ (perbarui saat demo dibangun ulang)
-body = ke_style(baca('body.html')).replace('{{VERSI}}', VERSI)
+body = ke_style(baca('body.html'))
 dobel = re.findall(r'<[a-zA-Z][^<>]*\bstyle="[^"]*"[^<>]*\bstyle="', js + body)
 if dobel:
     print('ATRIBUT STYLE GANDA:', *dobel[:5], sep='\n'); sys.exit(1)

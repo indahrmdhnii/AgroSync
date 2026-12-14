@@ -44,7 +44,6 @@ Lalu salin `build/web` ke `dist/demo/app`, ganti `<base href="/demo/app/">` di
 `dist/demo/app/index.html` menjadi `<base href="./">` (supaya jalan juga di GitHub Pages),
 dan hapus berkas yang tidak dipakai: `canvaskit/skwasm*`, `canvaskit/wimp*`,
 `canvaskit/webparagraph`, `*.symbols`, `flutter.js.map`.
-Perbarui juga `VERSI` di `build.py` dan teks versi di `dist/demo/index.html`.
 
 ## Struktur
 
