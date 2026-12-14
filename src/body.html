@@ -1,28 +1,28 @@
 <script>try{var t=localStorage.getItem('agrosync-tema');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<a class="sr-only" href="#demo">Langsung ke demo</a>
+<a class="sr-only" href="demo/" data-buka-demo>Langsung ke demo aplikasi</a>
 <header class="nav" id="atas">
   <div class="wadah">
     <a class="merek" href="#atas" aria-label="AgroSync, ke atas halaman"><span data-logo></span>AgroSync</a>
     <ul class="nav-tautan">
-      <li><a href="#demo">Demo</a></li>
+      <li><a href="demo/" data-buka-demo>Demo</a></li>
       <li><a href="#fitur">Fitur</a></li>
       <li><a href="#pilih" role="button" data-buka-pilih>Karakter</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
     <button class="pot-nav" id="pot-nav" type="button" aria-haspopup="dialog" aria-label="Hadiahmu"><span class="pot-gambar" id="pot-gambar"></span><span class="titik-baru" id="titik-baru" hidden></span></button>
     <button class="tombol-tema" id="tombol-tema" type="button" aria-label="Ganti ke mode gelap"><svg class="ikon-tema" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><mask id="mask-tema-1"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><circle cx="17.6" cy="6.4" r="6.4" fill="#000"/></mask></defs><g class="matahari"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6"/></g></g><g class="bulan"><circle cx="11.6" cy="12.6" r="8.6" fill="currentColor" mask="url(#mask-tema-1)"/></g></svg></button>
-    <a class="tombol tombol-utama tombol-kecil tombol-nav" href="#demo">Coba sekarang</a>
+    <a class="tombol tombol-utama tombol-kecil tombol-nav" href="demo/" data-buka-demo>Coba aplikasi</a>
     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="menu-hp" aria-label="Buka menu"><span data-ikon="menu"></span></button>
   </div>
   <nav class="menu-hp" id="menu-hp" hidden aria-label="Menu">
     <div class="wadah">
       <ul>
-        <li><a href="#demo">Demo</a></li>
+        <li><a href="demo/" data-buka-demo>Demo</a></li>
         <li><a href="#fitur">Fitur</a></li>
         <li><a href="#pilih" role="button" data-buka-pilih>Karakter</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a class="tombol tombol-utama" href="#demo">Coba sekarang</a>
+      <a class="tombol tombol-utama" href="demo/" data-buka-demo>Coba aplikasi</a>
     </div>
   </nav>
 </header>
@@ -34,7 +34,7 @@
       <h1 id="judul-hero">Kebun hidroponikmu, <em>selalu terpantau.</em></h1>
       <p class="lead">Cek air, nutrisi, dan tanaman dari handphone. AgroSync ngabarin kalau ada yang perlu diurus.</p>
       <div class="hero-aksi">
-        <a class="tombol tombol-utama tombol-besar tombol-goyang" href="#demo"><span data-ikon="putar"></span>Coba sekarang</a>
+        <a class="tombol tombol-utama tombol-besar tombol-goyang" href="#coba"><span data-ikon="putar"></span>Coba sekarang</a>
         <a class="tombol tombol-kedua tombol-besar" href="#pilih" role="button" data-buka-pilih>Pilih karakter</a>
       </div>
       <a class="isyarat-gulir" href="#masalah" aria-label="Gulir ke bawah"><span data-ikon="chevBawah"></span></a>
@@ -77,93 +77,25 @@
           <span class="cek-pop" aria-hidden="true"><span data-ikon="centang"></span></span>
         </button>
       </div>
-      <a class="strip-beres" id="strip-beres" href="#demo" hidden><span class="strip-ikon"><span data-ikon="centangPolos"></span></span><span>Semua beres! <b>Lihat cara kerjanya</b></span><span data-ikon="chevBawah"></span></a>
+      <a class="strip-beres" id="strip-beres" href="#coba" hidden><span class="strip-ikon"><span data-ikon="centangPolos"></span></span><span>Semua beres! <b>Coba aplikasinya</b></span><span data-ikon="chevBawah"></span></a>
     </div>
   </section>
 
-  <section class="pita demo" id="demo" aria-labelledby="judul-demo">
-    <div class="wadah">
-      <div class="demo-kepala" data-muncul>
-        <div class="kepala-bagian" style="margin-bottom:0">
-          <span class="alis">How it works</span>
-          <h2 class="judul-bagian" id="judul-demo">Ayo coba dulu</h2>
-          <p class="lead">Pencet di handphone, kebunnya ikut gerak.</p>
+  <section class="pita coba" id="coba" aria-labelledby="judul-coba">
+    <div class="wadah coba-isi">
+      <div class="coba-teks" data-muncul>
+        <span class="alis">Coba aplikasinya</span>
+        <h2 class="judul-bagian" id="judul-coba">Pegang langsung AgroSync versi terbaru</h2>
+        <p class="lead">Aplikasi aslinya, jalan di browser dengan data contoh. Pantau sensor, nyalakan pompa, cek isi penampung, sampai lihat tanaman yang siap panen.</p>
+        <div class="coba-aksi">
+          <a class="tombol tombol-utama tombol-besar" href="demo/" data-buka-demo><span data-ikon="hp"></span>Buka demo aplikasi</a>
         </div>
-        <span class="label-simulasi"><span data-ikon="info"></span>Simulasi, data contoh</span>
+        <p class="catatan-coba"><span data-ikon="info"></span>Versi {{VERSI}} · data contoh, tidak tersambung ke kebun sungguhan</p>
       </div>
-
-      <div class="demo-kendali">
-        <button class="tombol tombol-kedua tombol-kecil tombol-putar" id="putar" type="button" aria-pressed="false"><span data-ikon="putar"></span><span>Putar otomatis</span></button>
-        <div class="pov-toggle" role="group" aria-label="Pilih tampilan">
-          <button type="button" data-pov="keduanya" aria-pressed="true">Both</button>
-          <button type="button" data-pov="hp" aria-pressed="false">Handphonemu</button>
-          <button type="button" data-pov="kebun" aria-pressed="false">Kebunmu</button>
-        </div>
-        <button class="saklar-pip" id="saklar-pip" type="button" aria-pressed="false"><span class="knop" aria-hidden="true"></span>Handphone mini</button>
-      </div>
-
-      <div class="demo-panggung" id="panggung" data-pov="keduanya">
-        <div class="panel-hp" id="panel-hp">
-          <div class="hp-luar" id="hp-luar">
-            <div class="hp" id="hp" role="group" aria-label="Simulasi aplikasi AgroSync di handphone">
-              <div class="hp-layar" id="hp-layar"></div>
-            </div>
-          </div>
-          <button class="tombol tombol-kedua tombol-kecil" id="perbesar-hp" type="button" hidden style="position:absolute;inset:0;opacity:0">Perbesar handphone</button>
-        </div>
-        <div class="panel-kebun" id="panel-kebun">
-          <span class="judul-panel"><span data-ikon="daun"></span>Di kebun</span>
-          <span class="petunjuk-putar" id="petunjuk-putar">Geser untuk memutar</span>
-          <canvas id="kanvas" tabindex="0" role="img" aria-label="Kebun hidroponik 3D di dalam greenhouse, lengkap dengan papan tanam, bak air, galon Air Bersih, dirigen Nutrisi A dan B, kamera kebun, dan dua maskot. Geser ke samping atau pakai tombol panah untuk memutar." aria-describedby="narasi"></canvas>
-          <div id="datar" hidden></div>
-          <span class="label3d" id="lbl-sensor" data-anchor="sensor-ph" hidden><span class="titik"></span><span class="isi">pH 6,1</span></span>
-          <span class="label3d" id="lbl-air" data-anchor="bak" hidden><span class="titik"></span><span class="isi">Air 34%</span></span>
-          <span class="label3d" id="lbl-hitung" data-anchor="pompa" hidden><span class="isi">0:30</span></span>
-          <span class="label3d" id="lbl-kamera" data-anchor="kamera" hidden><span class="isi">Memotret lubang 5</span></span>
-          <span class="penanda-wadah" id="penanda-wadah" hidden aria-hidden="true"></span>
-          <div class="chip-wadah-baris" id="chip-wadah-baris" role="group" aria-label="Intip isi penampung">
-            <button class="chip-wadah" type="button" data-wadah="air"><span class="titik-w" style="background:#2F8FE0"></span>Air Bersih</button>
-            <button class="chip-wadah" type="button" data-wadah="nutA"><span class="titik-w" style="background:#2FA24E"></span>Nutrisi A</button>
-            <button class="chip-wadah" type="button" data-wadah="nutB"><span class="titik-w" style="background:#D9443B"></span>Nutrisi B</button>
-          </div>
-          <div class="info-wadah" id="info-wadah" hidden role="dialog" aria-labelledby="info-wadah-judul">
-            <button class="tutup-info" id="tutup-info" type="button" aria-label="Tutup"><span data-ikon="silang"></span></button>
-            <div class="info-kepala"><span class="info-ikon" id="info-ikon"></span><span><b id="info-wadah-judul">Nutrisi A</b><small id="info-wadah-sub">Dirigen hijau</small></span></div>
-            <div class="zat" id="info-zat"></div>
-            <p id="info-manfaat"></p>
-          </div>
-          <div class="kilat" id="kilat"></div>
-          <button class="kebun-perbesar" id="kebun-perbesar" type="button" aria-label="Perbesar kebun. Geser untuk memindah jendela kebun."><span class="kebun-perbesar-label"><span data-ikon="daun"></span>Kebun<span data-ikon="perbesar"></span></span></button>
-          <button class="tombol tombol-utama tombol-kecil kebun-kecilkan" id="kebun-kecilkan" type="button"><span data-ikon="hp"></span>Kembali ke aplikasi</button>
-        </div>
-      </div>
-
-      <div class="demo-bawah">
-        <div class="langkah-baris">
-        <button class="langkah-panah" id="langkah-mundur" type="button" aria-label="Langkah sebelumnya"><span data-ikon="chevKiri"></span></button>
-        <ol class="stepper" id="stepper" aria-label="Langkah demo">
-          <li><button type="button" data-adegan="1"><span class="no">1</span><span class="nm">Sehat</span><span class="bintang" aria-hidden="true"></span></button></li>
-          <li><button type="button" data-adegan="2"><span class="no">2</span><span class="nm">Ada masalah</span><span class="bintang" aria-hidden="true"></span></button></li>
-          <li><button type="button" data-adegan="3"><span class="no">3</span><span class="nm">Siram</span><span class="bintang" aria-hidden="true"></span></button></li>
-          <li><button type="button" data-adegan="4"><span class="no">4</span><span class="nm">Kamera</span><span class="bintang" aria-hidden="true"></span></button></li>
-          <li><button type="button" data-adegan="5"><span class="no">5</span><span class="nm">Panen</span><span class="bintang" aria-hidden="true"></span></button></li>
-        </ol>
-        <button class="langkah-panah" id="langkah-maju" type="button" aria-label="Langkah berikutnya"><span data-ikon="chevKanan"></span></button>
-        </div>
-        <div class="penjelasan" id="penjelasan">
-          <div class="baris-atas">
-            <h3 id="pj-judul">Langkah 1 dari 5 · Kebun lagi sehat</h3>
-            <span class="pj-tombol"><button class="tombol tombol-kedua tombol-kecil" id="pj-panduan" type="button">Lewati tutorial</button><button class="tombol tombol-kedua tombol-kecil" id="pj-ulang" type="button" aria-label="Ulang langkah ini"><span data-ikon="ulang"></span><span class="teks-tombol">Ulang</span></button><button class="tombol tombol-kedua tombol-kecil putar-mini" id="putar-mini" type="button" aria-pressed="false" aria-label="Putar otomatis"><span data-ikon="putar"></span></button></span>
-          </div>
-          <p class="sr-only" id="pj-ajak"><span class="isi">Ketuk meteran pH di handphone, yuk.</span></p>
-          <div class="sr-only">
-            <div><span class="ik"><span data-ikon="hp"></span></span><span><b>Di handphone</b><span id="pj-hp"></span></span></div>
-            <div><span class="ik"><span data-ikon="daun"></span></span><span><b>Di kebun</b><span id="pj-kebun"></span></span></div>
-          </div>
-          <div class="aksi-adegan" id="pj-aksi"></div>
-        </div>
-        <p class="sr-only" id="narasi" aria-live="polite"></p>
-      </div>
+      <a class="coba-pratinjau" href="demo/" data-buka-demo tabindex="-1" aria-hidden="true" data-muncul>
+        <span class="coba-hp coba-hp-1"><img src="demo/pratinjau-1.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+        <span class="coba-hp coba-hp-2"><img src="demo/pratinjau-2.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+      </a>
     </div>
   </section>
 
@@ -354,7 +286,6 @@
   </div>
 </div>
 
-<div class="penunjuk" id="penunjuk" hidden aria-hidden="true"><span class="penunjuk-riak" id="penunjuk-riak"></span><span class="penunjuk-tangan" id="penunjuk-tangan"></span><span class="penunjuk-gelembung" id="penunjuk-teks"></span></div>
 
 <div class="pemandu" id="pemandu" hidden>
   <div class="pemandu-balon" id="pemandu-balon">
