@@ -9,7 +9,7 @@ const [,, W = 1280, H = 900, n = 'TD'] = process.argv;
   const galat = []; p.on('pageerror', (e) => galat.push(e.message));
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(2500);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(2500);
   await p.evaluate(() => document.getElementById('panggung').scrollIntoView({ block: 'start' })); await p.waitForTimeout(1000);
   const cek = async (lbl) => { await p.screenshot({ path: `${L}/cek/${n}-${lbl}.png` }); console.log(n, lbl, JSON.stringify(await p.evaluate(() => ({ tampil: !document.getElementById('penunjuk').hidden, teks: document.getElementById('penunjuk-teks').textContent, tangan: !document.getElementById('penunjuk-tangan').hidden })))); };
   await cek('1');

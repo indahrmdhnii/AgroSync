@@ -7,6 +7,10 @@ AgroSync yang asli (build web Flutter, data contoh) untuk dicoba langsung di bro
 
 Buka `dist/index.html` di browser untuk melihat hasilnya.
 
+Landing page tampil dalam **bahasa Inggris** secara bawaan (`/`), dan bisa dialihkan ke
+**bahasa Indonesia** (`/id/`) lewat tombol EN/ID di menu. Pilihan bahasa diingat di browser.
+Halaman `demo/` (aplikasi asli) tetap berbahasa Indonesia.
+
 ## Isi halaman
 
 - **Pembuka**: animasi Ago dan Tata menyapa, lalu pengunjung memilih pemandu.
@@ -57,9 +61,13 @@ src/
   hadiah.js     misi, pot mini, aksesori, stiker, unduhan PNG/ZIP
   demo.js       alur demo, pemandu, pilih karakter, tema, dan interaksi lain
   tim.js        bagian Tim: memuat karakter chibi 3D (tim/*.glb) saat bagian itu mendekati layar
+  bahasa.js     tombol EN/ID: menyimpan pilihan bahasa
+bahasa/
+  en_teks.py    kamus terjemahan Indonesia → Inggris untuk landing page
 build.py        menggabungkan src/ menjadi satu file HTML (lalu diringkas)
-tool/           kecilkan.mjs: peringkas HTML/CSS/JS
-dist/index.html hasil build siap pakai
+tool/           kecilkan.mjs: peringkas HTML/CSS/JS; bahasa.mjs: penerjemah saat build
+dist/index.html hasil build bahasa Inggris (bawaan)
+dist/id/        hasil build bahasa Indonesia
 dist/favicon.*  ikon tab browser dari logo AgroSync (.svg, .ico, apple-touch-icon.png, favicon-32.png)
 dist/demo/      demo aplikasi asli (lihat "Halaman demo aplikasi")
 dist/tim/       foto anggota tim (.webp), karakter chibi 3D (.glb, sudah di-quantize) dan GLTFLoader r128
@@ -79,6 +87,18 @@ Lalu build:
 ```bash
 python3 build.py src dist/index.html
 ```
+
+Sekali build menghasilkan dua halaman: `dist/index.html` (Inggris) dan `dist/id/index.html`
+(Indonesia). Teks di `src/` tetap ditulis dalam bahasa Indonesia; versi Inggris dibuat dengan
+mengganti teks memakai kamus `bahasa/en_teks.py`:
+
+- `TEKS`: teks utuh (isi elemen HTML, string/template JavaScript, atribut seperti `aria-label`).
+- `MENTAH`: penggantian potongan teks apa adanya, untuk teks yang tersusun dari beberapa bagian.
+
+Kalau menambah atau mengubah teks di `src/`, tambahkan terjemahannya di kamus itu.
+Build akan memberi peringatan kalau ada entri kamus yang tidak terpakai (biasanya karena
+teks sumbernya berubah). Teks yang lupa diterjemahkan akan tetap tampil dalam bahasa
+Indonesia di `dist/index.html`, jadi buka halaman itu dan periksa bagian yang diubah.
 
 Hasilnya diringkas (`tool/kecilkan.mjs`): komentar dibuang, spasi dipadatkan, dan nama
 fungsi/variabel JavaScript diganti nama pendek, supaya kode di situs sulit dibaca.
@@ -104,7 +124,7 @@ node --check gabung.js
 
 ## Tes
 
-Tes memakai Playwright + Chromium dan membuka `dist/index.html` langsung.
+Tes memakai Playwright + Chromium dan membuka `dist/id/index.html` (versi Indonesia) langsung.
 Build dulu dengan `--asli`, lalu build ulang tanpa `--asli` sebelum commit.
 Three.js diambil dari salinan lokal supaya tes tidak bergantung ke CDN:
 
@@ -126,7 +146,7 @@ Screenshot hasil tes tersimpan di `cek/` (tidak ikut di-commit).
 
 ## Deploy
 
-Halaman ini statis (satu file `dist/index.html`), jadi tidak perlu proses build di server.
+Halaman ini statis (`dist/index.html` dan `dist/id/index.html`), jadi tidak perlu proses build di server.
 
 **Vercel**: impor repositori ini. `vercel.json` sudah mengarahkan Vercel ke folder `dist`,
 jadi biarkan Framework Preset = Other dan kosongkan Build Command.
@@ -136,7 +156,7 @@ Kalau sebelumnya Output Directory di Project Settings pernah diisi lain, ubah ja
 lalu buka `https://<username>.github.io/<repo>/dist/`.
 
 Setiap kali `src/` diubah, jalankan lagi `python3 build.py src dist/index.html`
-lalu commit `dist/index.html`.
+lalu commit `dist/index.html` dan `dist/id/index.html`.
 
 ## Catatan teknis
 

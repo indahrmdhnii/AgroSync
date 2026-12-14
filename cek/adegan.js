@@ -13,7 +13,7 @@ const L = path.resolve(__dirname, '..');
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) galat.push('console: ' + m.text()); });
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html');
+  await p.goto('file://' + L + '/dist/id/index.html');
   await p.waitForTimeout(2500);
   await p.evaluate(() => document.getElementById('panggung').scrollIntoView({ block: 'start' }));
   await p.waitForTimeout(800);

@@ -10,7 +10,7 @@ const L = path.resolve(__dirname, '..');
     p.on('pageerror', (e) => galat.push(nama + ': ' + e.message));
     await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
     await p.route('https://fonts.**/**', (r) => r.abort());
-    await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(5600);
+    await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(5600);
     await p.evaluate(() => { const s = document.getElementById('pemandu'); if (s) s.hidden = true; });
     // tampilkan semua elemen yang menunggu digulir
     await p.evaluate(() => document.querySelectorAll('.siap-muncul').forEach((e) => { e.classList.remove('siap-muncul'); e.classList.add('muncul'); }));

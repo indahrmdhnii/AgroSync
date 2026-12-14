@@ -9,7 +9,7 @@ const [,, W = 1280, H = 900, n = 'LD'] = process.argv;
   const galat = []; p.on('pageerror', (e) => galat.push(e.message));
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(2500);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(2500);
   await p.evaluate(() => document.getElementById('penjelasan').scrollIntoView({ block: 'center' })); await p.waitForTimeout(800);
   const info = () => p.evaluate(() => ({ penunjuk: !document.getElementById('penunjuk').hidden, cincin: document.querySelectorAll('#hp-layar .ketuk-sini').length, tombol: document.getElementById('pj-panduan').textContent, panduan: S.panduan }));
   console.log(n, 'awal', JSON.stringify(await info()));

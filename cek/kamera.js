@@ -7,7 +7,7 @@ const L = require('path').resolve(__dirname, '..');
   p.on('pageerror', (e) => console.log('pageerror: ' + e.message));
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(2500);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(2500);
   await p.evaluate(() => { document.getElementById('panggung').scrollIntoView({ block: 'start' }); mulaiAdegan(4); });
   await p.waitForTimeout(1200);
   await p.click('#kebun-hp .lubang-ketuk[data-n="5"]'); await p.waitForTimeout(700);

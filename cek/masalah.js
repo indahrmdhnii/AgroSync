@@ -8,7 +8,7 @@ const [,, W = 1280, H = 900, n = 'MD', kar = 'tata', tema = 'light'] = process.a
   await p.addInitScript(([k, t]) => { try { localStorage.setItem('agrosync-karakter', k); localStorage.setItem('agrosync-tema', t); } catch (e) {} }, [kar, tema]);
   const galat = []; p.on('pageerror', (e) => galat.push(e.message));
   await p.route('https://**/*', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(1500);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(1500);
   await p.evaluate(() => scrollTo(0, document.getElementById('masalah').offsetTop - 70)); await p.waitForTimeout(1500);
   await p.screenshot({ path: `${L}/cek/${n}-0.png` });
   const kartu = p.locator('.kartu-bos');

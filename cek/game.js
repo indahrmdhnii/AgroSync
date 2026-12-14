@@ -11,7 +11,7 @@ const [,, W, H, aw, tema = 'light'] = process.argv;
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) galat.push('console: ' + m.text()); });
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(6200);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(6200);
   await p.screenshot({ path: `${L}/cek/${aw}-g-hero.png` });
   const ke = async (id, dy = 70) => { await p.evaluate(([i, d]) => scrollTo(0, document.getElementById(i).offsetTop - d), [id, dy]); await p.waitForTimeout(1300); };
   // Bos

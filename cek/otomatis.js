@@ -8,7 +8,7 @@ const L = path.resolve(__dirname, '..');
   p.on('pageerror', (e) => galat.push(e.message));
   await p.route('https://cdnjs.cloudflare.com/**/three.min.js', (r) => r.fulfill({ path: L + '/vendor/three-r128.min.js', contentType: 'text/javascript' }));
   await p.route('https://fonts.**/**', (r) => r.abort());
-  await p.goto('file://' + L + '/dist/index.html'); await p.waitForTimeout(700);
+  await p.goto('file://' + L + '/dist/id/index.html'); await p.waitForTimeout(700);
   await p.waitForTimeout(2000);
   await p.evaluate(() => document.getElementById('panggung').scrollIntoView({ block: 'center' }));
   await p.waitForTimeout(500);

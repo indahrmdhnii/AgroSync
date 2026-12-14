@@ -5,3 +5,4 @@ cek/*.zip
 vendor/
 node_modules/
 .DS_Store
+gabung-en.js
