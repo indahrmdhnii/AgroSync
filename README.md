@@ -57,7 +57,8 @@ src/
   kebun3d.js    kebun 3D (Three.js r128)
   hadiah.js     misi, pot mini, aksesori, stiker, unduhan PNG/ZIP
   demo.js       alur demo, pemandu, pilih karakter, tema, dan interaksi lain
-build.py        menggabungkan src/ menjadi satu file HTML
+build.py        menggabungkan src/ menjadi satu file HTML (lalu diringkas)
+tool/           kecilkan.mjs: peringkas HTML/CSS/JS
 dist/index.html hasil build siap pakai
 dist/demo/      demo aplikasi asli (lihat "Halaman demo aplikasi")
 cek/            tes otomatis dengan Playwright
@@ -65,8 +66,25 @@ cek/            tes otomatis dengan Playwright
 
 ## Build
 
+Sekali saja, pasang alat peringkas:
+
+```bash
+npm install
+```
+
+Lalu build:
+
 ```bash
 python3 build.py src dist/index.html
+```
+
+Hasilnya diringkas (`tool/kecilkan.mjs`): komentar dibuang, spasi dipadatkan, dan nama
+fungsi/variabel JavaScript diganti nama pendek, supaya kode di situs sulit dibaca.
+Kode yang rapi tetap ada di `src/`. Pakai `--asli` kalau butuh hasil yang tidak diringkas,
+misalnya untuk tes di `cek/` yang memanggil fungsi halaman secara langsung:
+
+```bash
+python3 build.py src dist/index.html --asli
 ```
 
 Pakai `--potongan` kalau butuh isi halaman saja (tanpa `<html>`/`<head>`),
@@ -85,6 +103,7 @@ node --check gabung.js
 ## Tes
 
 Tes memakai Playwright + Chromium dan membuka `dist/index.html` langsung.
+Build dulu dengan `--asli`, lalu build ulang tanpa `--asli` sebelum commit.
 Three.js diambil dari salinan lokal supaya tes tidak bergantung ke CDN:
 
 ```bash

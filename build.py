@@ -1,8 +1,10 @@
 # Menggabungkan sumber landing page menjadi satu file HTML.
-# Pemakaian: python3 build.py src dist/index.html [--potongan]
+# Pemakaian: python3 build.py src dist/index.html [--potongan] [--asli]
 #   tanpa --potongan : dokumen HTML lengkap (siap dibuka langsung / GitHub Pages)
 #   --potongan       : isi halaman saja (untuk Artifact claude.ai yang menambahkan kerangkanya sendiri)
-import re, sys, pathlib
+#   --asli           : jangan diringkas (untuk tes di cek/ yang memanggil fungsi halaman secara langsung)
+# Tanpa --asli, hasilnya diringkas lewat tool/kecilkan.mjs (butuh `npm install` sekali).
+import re, sys, pathlib, subprocess
 src = pathlib.Path(sys.argv[1]); out = pathlib.Path(sys.argv[2])
 def baca(n): return (src / n).read_text()
 def ke_style(t):
@@ -40,4 +42,7 @@ if '--potongan' not in sys.argv:
             + gaya.strip() + '\n</style>\n</head>\n<body>\n' + sisa.strip() + '\n</body>\n</html>\n')
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html)
-print('ukuran', len(html.encode()), 'byte')
+if '--asli' not in sys.argv:
+    akar = pathlib.Path(__file__).resolve().parent
+    subprocess.run(['node', str(akar / 'tool' / 'kecilkan.mjs'), str(out), str(out)], check=True)
+print('ukuran', len(out.read_bytes()), 'byte')

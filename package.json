@@ -1,0 +1,8 @@
+{
+  "name": "agrosync-landing",
+  "private": true,
+  "description": "Alat build landing page AgroSync: meringkas HTML, CSS, dan JavaScript hasil build.py.",
+  "devDependencies": {
+    "html-minifier-terser": "7.2.0"
+  }
+}
