@@ -56,10 +56,12 @@ src/
   kebun3d.js    kebun 3D (Three.js r128)
   hadiah.js     misi, pot mini, aksesori, stiker, unduhan PNG/ZIP
   demo.js       alur demo, pemandu, pilih karakter, tema, dan interaksi lain
+  tim.js        bagian Tim: memuat karakter chibi 3D (tim/*.glb) saat bagian itu mendekati layar
 build.py        menggabungkan src/ menjadi satu file HTML (lalu diringkas)
 tool/           kecilkan.mjs: peringkas HTML/CSS/JS
 dist/index.html hasil build siap pakai
 dist/demo/      demo aplikasi asli (lihat "Halaman demo aplikasi")
+dist/tim/       foto anggota tim (.webp), karakter chibi 3D (.glb, sudah di-quantize) dan GLTFLoader r128
 cek/            tes otomatis dengan Playwright
 ```
 
