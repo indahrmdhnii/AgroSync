@@ -60,6 +60,7 @@ src/
 build.py        menggabungkan src/ menjadi satu file HTML (lalu diringkas)
 tool/           kecilkan.mjs: peringkas HTML/CSS/JS
 dist/index.html hasil build siap pakai
+dist/favicon.*  ikon tab browser dari logo AgroSync (.svg, .ico, apple-touch-icon.png, favicon-32.png)
 dist/demo/      demo aplikasi asli (lihat "Halaman demo aplikasi")
 dist/tim/       foto anggota tim (.webp), karakter chibi 3D (.glb, sudah di-quantize) dan GLTFLoader r128
 cek/            tes otomatis dengan Playwright
