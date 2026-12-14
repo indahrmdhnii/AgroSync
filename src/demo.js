@@ -858,7 +858,7 @@ const PESAN_PEMANDU = {
     atas: 'Gulir ke bawah, yuk!',
     masalah: 'Ketuk kartunya, ada solusinya.',
     demo: 'Pencet yang berdenyut, ya!',
-    coba: 'Mau pegang aplikasi aslinya? Pencet tombolnya!',
+    coba: 'Mau jelajahi aplikasi aslinya? Pencet tombolnya!',
     fitur: 'Coba pencet fiturnya satu-satu.',
     sehari: 'Begini rasanya sehari bareng AgroSync.',
     faq: 'Ada yang mau ditanyain?',
