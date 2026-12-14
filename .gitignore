@@ -6,3 +6,4 @@ vendor/
 node_modules/
 .DS_Store
 gabung-en.js
+__pycache__/
