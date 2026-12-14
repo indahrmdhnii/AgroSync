@@ -2,7 +2,8 @@
 
 Landing page untuk **AgroSync**, aplikasi pemantau kebun hidroponik dari handphone.
 Satu file HTML yang interaktif: pengunjung bisa mencoba demo aplikasi di handphone
-yang tersambung langsung ke kebun 3D.
+yang tersambung langsung ke kebun 3D. Ada juga halaman terpisah `demo/` berisi aplikasi
+AgroSync yang asli (build web Flutter, data contoh) untuk dicoba langsung di browser.
 
 Buka `dist/index.html` di browser untuk melihat hasilnya.
 
@@ -13,6 +14,7 @@ Buka `dist/index.html` di browser untuk melihat hasilnya.
   ditemani maskot yang ekspresinya ikut berubah.
 - **How it works**: demo 5 langkah (sehat, ada masalah, siram dari jauh, kamera, panen).
   Handphone dan kebun 3D bergerak bersamaan. Ada tangan penunjuk dan opsi lewati tutorial.
+- **Coba aplikasinya**: tombol ke halaman `demo/` (aplikasi asli), dengan pratinjau dua layar.
 - **Fitur**: enam fitur yang bisa langsung dicoba.
 - **Sehari bareng AgroSync**: empat momen dengan checklist misi.
 - **Tanya jawab**: Tata dan Ago menjawab lewat obrolan.
@@ -21,6 +23,28 @@ Buka `dist/index.html` di browser untuk melihat hasilnya.
 - Mode terang/gelap, ramah handphone, dan mendukung pengaturan gerakan dikurangi.
 
 Semua angka di demo adalah data contoh.
+
+## Halaman demo aplikasi (`dist/demo/`)
+
+- `dist/demo/index.html`: pembungkus. Di laptop aplikasi tampil di bingkai HP dengan panduan
+  singkat dan tombol "Mulai ulang demo"; di HP aplikasi tampil layar penuh.
+  Halaman ini butuh server (misalnya `python3 -m http.server -d dist`), karena browser
+  tidak memuat WebAssembly dari `file://`.
+- `dist/demo/app/`: hasil `flutter build web` aplikasi AgroSync (flavor dummy).
+- `dist/demo/pratinjau-1.webp`, `pratinjau-2.webp`: screenshot Beranda dan Ringkasan kebun.
+
+Membangun ulang dari kode aplikasi (Flutter 3.50.3), di folder aplikasi.
+Jangan sertakan `mqtt.json` atau `--dart-define-from-file`: demo tidak butuh kredensial apa pun.
+
+```bash
+flutter build web -t lib/main_dummy.dart --release --dart-define=BINGKAI_HP=true --no-web-resources-cdn --base-href /demo/app/
+```
+
+Lalu salin `build/web` ke `dist/demo/app`, ganti `<base href="/demo/app/">` di
+`dist/demo/app/index.html` menjadi `<base href="./">` (supaya jalan juga di GitHub Pages),
+dan hapus berkas yang tidak dipakai: `canvaskit/skwasm*`, `canvaskit/wimp*`,
+`canvaskit/webparagraph`, `*.symbols`, `flutter.js.map`.
+Perbarui juga `VERSI` di `build.py` dan teks versi di `dist/demo/index.html`.
 
 ## Struktur
 
@@ -35,6 +59,7 @@ src/
   demo.js       alur demo, pemandu, pilih karakter, tema, dan interaksi lain
 build.py        menggabungkan src/ menjadi satu file HTML
 dist/index.html hasil build siap pakai
+dist/demo/      demo aplikasi asli (lihat "Halaman demo aplikasi")
 cek/            tes otomatis dengan Playwright
 ```
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Demo aplikasi AgroSync</title>
+<meta name="description" content="Coba aplikasi AgroSync langsung di browser, dengan data contoh.">
+<link rel="icon" type="image/png" href="app/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Halaman demo: aplikasi Flutter asli (build web, flavor dummy, BINGKAI_HP=true) di app/.
+   Laptop: bingkai HP + panduan singkat. HP: aplikasi layar penuh + bilah kecil di atas.
+   Aplikasi menyisakan 36 px di atas (bar status) dan 18 px di bawah (garis gestur). */
+:root {
+  box-sizing: border-box;
+  --latar: #FDF5EE; --permukaan: #FFFFFF; --teks: #14301F; --teks-2: #4A5E50; --garis: #E8DDD2;
+  --aksen: #046B37; --aksen-lembut: #DDF5E8; --on-aksen: #FFFFFF; --mint: #8EEDC7;
+  --font-judul: "Fredoka", system-ui, sans-serif; --font-isi: "Inter", system-ui, sans-serif;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: inherit; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --latar: #0F1A14; --permukaan: #17251C; --teks: #E6F2EA; --teks-2: #A9BDB0; --garis: #2A3D31; --aksen: #8EEDC7; --aksen-lembut: #1E3A2B; --on-aksen: #06301A; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --latar: #0F1A14; --permukaan: #17251C; --teks: #E6F2EA; --teks-2: #A9BDB0; --garis: #2A3D31; --aksen: #8EEDC7; --aksen-lembut: #1E3A2B; --on-aksen: #06301A; color-scheme: dark; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 78% 30%, color-mix(in srgb, var(--mint) 26%, var(--latar)), var(--latar) 70%);
+  color: var(--teks); font: 16px/1.55 var(--font-isi); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+h1, h2 { font-family: var(--font-judul); font-weight: 700; line-height: 1.1; margin: 0; }
+
+.halaman { min-height: 100%; display: grid; grid-template-columns: minmax(0, 420px) auto; justify-content: center; align-items: center; gap: clamp(32px, 6vw, 88px); padding: 24px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left)); }
+.info { display: grid; gap: 18px; justify-items: start; }
+.kembali { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 10px; border-radius: 999px; background: var(--permukaan); border: 1px solid var(--garis); text-decoration: none; font-weight: 600; font-size: 15px; }
+.kembali svg { width: 20px; height: 20px; }
+.kembali:hover { border-color: var(--aksen); }
+h1 { font-size: clamp(32px, 3.6vw, 46px); }
+.chip { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--aksen-lembut); color: var(--aksen); font-weight: 600; font-size: 14px; }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.info p { margin: 0; color: var(--teks-2); }
+.panduan { width: 100%; background: var(--permukaan); border: 1px solid var(--garis); border-radius: 20px; padding: 18px 20px; }
+.panduan h2 { font-size: 19px; margin-bottom: 10px; }
+.panduan ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: n; }
+.panduan li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 15px; color: var(--teks-2); counter-increment: n; }
+.panduan li::before { content: counter(n); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--aksen); color: var(--on-aksen); font-weight: 700; font-size: 13px; }
+.panduan b { color: var(--teks); font-weight: 600; }
+.ulang { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--garis); background: transparent; color: var(--teks); font: 600 15px var(--font-isi); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ulang svg { width: 18px; height: 18px; }
+.ulang:hover { border-color: var(--aksen); }
+
+/* Bingkai HP: layar logis 390 x 844, diskalakan dengan --s supaya muat tinggi jendela */
+.panggung { width: calc(414px * var(--s, 1)); height: calc(868px * var(--s, 1)); }
+.hp { width: 414px; height: 868px; padding: 12px; border-radius: 58px; background: #0E1A14; box-shadow: 0 40px 80px -36px rgba(4, 40, 20, .6), inset 0 0 0 2px #2A3A31; transform: scale(var(--s, 1)); transform-origin: 0 0; position: relative; }
+.hp::before { content: ""; position: absolute; right: -3px; top: 190px; width: 3px; height: 80px; border-radius: 0 3px 3px 0; background: #1B2A22; }
+.layar { position: relative; width: 390px; height: 844px; border-radius: 46px; overflow: hidden; background: #F7F9F7; isolation: isolate; }
+.layar iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+.sb { position: absolute; left: 0; right: 0; top: 0; height: 36px; z-index: 2; pointer-events: none; color: #1B1E1C; }
+.sb.gelap { color: #E6ECE8; }
+.sb .jam { position: absolute; left: 30px; top: 9px; font: 600 15px/18px var(--font-isi); letter-spacing: .1px; }
+.sb .kam { position: absolute; left: 50%; top: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle, #000 0 38%, #17201B 40% 100%); }
+.sb svg { position: absolute; right: 24px; top: 12px; width: 66px; height: 14px; }
+.gestur { position: absolute; left: 50%; bottom: 6px; width: 124px; height: 5px; margin-left: -62px; border-radius: 5px; background: currentColor; color: #1B1E1C; opacity: .55; z-index: 2; pointer-events: none; }
+.gestur.gelap { color: #E6ECE8; }
+.memuat { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 14px; background: #F7F9F7; color: #3E4640; font-size: 14px; transition: opacity .3s; }
+.memuat.selesai { opacity: 0; pointer-events: none; }
+.memuat img { width: 72px; height: 72px; border-radius: 18px; }
+.putar { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #CFE3D4; border-top-color: #2E7D32; animation: putar 0.9s linear infinite; }
+@keyframes putar { to { transform: rotate(360deg); } }
+
+/* HP pengunjung: aplikasinya langsung layar penuh */
+.bilah { display: none; }
+@media (max-width: 760px), (max-height: 560px) {
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #F7F9F7; }
+  .halaman { display: block; padding: 0; height: 100dvh; }
+  .info { display: none; }
+  .panggung { width: 100%; height: 100dvh; }
+  .hp { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+  .hp::before, .sb, .gestur { display: none; }
+  .layar { width: 100%; height: 100%; border-radius: 0; }
+  .bilah { display: flex; position: absolute; left: 0; right: 0; top: 0; height: 36px; z-index: 3; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 0 6px; background: #F7F9F7; color: #1B1E1C; font: 600 13px var(--font-isi); border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .bilah.gelap { background: #121714; color: #E6ECE8; border-bottom-color: rgba(255, 255, 255, .08); }
+  .bilah a { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 8px 0 2px; text-decoration: none; }
+  .bilah a svg { width: 20px; height: 20px; }
+  .bilah span { opacity: .75; font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) { .putar { animation-duration: 3s; } .memuat { transition: none; } }
+</style>
+</head>
+<body>
+<div class="halaman">
+  <aside class="info">
+    <a class="kembali" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kembali ke AgroSync</a>
+    <h1>Demo aplikasi AgroSync</h1>
+    <p class="chip">Versi 2.6.1 · data contoh</p>
+    <p>Ini aplikasi AgroSync yang asli, dijalankan di browser. Semua angkanya data contoh dan tidak tersambung ke kebun sungguhan, jadi bebas dipencet.</p>
+    <div class="panduan">
+      <h2>Coba ini</h2>
+      <ol>
+        <li><span><b>Masuk</b> pakai akun contoh yang sudah terisi.</span></li>
+        <li><span>Ketuk <b>Semua sensor</b> untuk lihat ringkasan kebun.</span></li>
+        <li><span>Buka <b>Pompa</b>, lalu nyalakan pompa air bersih dari jauh.</span></li>
+        <li><span>Di <b>Profil › Data contoh</b>, ubah kondisi kebun jadi Waspada, Bahaya, atau Offline.</span></li>
+      </ol>
+    </div>
+    <button class="ulang" id="ulang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Mulai ulang demo</button>
+  </aside>
+
+  <div class="panggung" id="panggung">
+    <div class="hp">
+      <div class="layar">
+        <iframe id="aplikasi" src="app/" title="Aplikasi AgroSync, versi demo dengan data contoh" allow="clipboard-write"></iframe>
+        <div class="memuat" id="memuat" role="status"><img src="app/icons/Icon-192.png" alt="" width="72" height="72"><span class="putar" aria-hidden="true"></span><span>Membuka aplikasi…</span></div>
+        <div class="sb" id="sb" aria-hidden="true">
+          <span class="jam" id="jam">09.41</span>
+          <span class="kam"></span>
+          <svg viewBox="0 0 64 14"><path d="M7.5 13.2L0.4 4.6A11 11 0 0 1 14.6 4.6Z" fill="currentColor"/><g transform="translate(20,1)" fill="currentColor"><rect x="0" y="8.5" width="2.6" height="4" rx=".6"/><rect x="3.8" y="6" width="2.6" height="6.5" rx=".6"/><rect x="7.6" y="3.5" width="2.6" height="9" rx=".6"/><rect x="11.4" y="1" width="2.6" height="11.5" rx=".6" opacity=".4"/></g><g transform="translate(39,2)"><rect x=".7" y=".7" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="2.6" y="2.6" width="15" height="6.2" rx="1.4" fill="currentColor"/><rect x="21.8" y="3.6" width="1.8" height="4.2" rx=".9" fill="currentColor"/></g></svg>
+        </div>
+        <div class="gestur" id="gestur" aria-hidden="true"></div>
+        <div class="bilah" id="bilah">
+          <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AgroSync</a>
+          <span>Demo · data contoh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const panggung = document.getElementById('panggung');
+  const iframe = document.getElementById('aplikasi');
+  const memuat = document.getElementById('memuat');
+
+  // Skala bingkai HP supaya muat tinggi dan lebar jendela
+  const atur = () => {
+    const s = Math.min(1, (innerHeight - 48) / 868, (innerWidth - 48) / 414);
+    panggung.style.setProperty('--s', Math.max(.5, s).toFixed(3));
+    panggung.querySelector('.hp').style.setProperty('--s', Math.max(.5, s).toFixed(3));
+  };
+  atur(); addEventListener('resize', atur);
+
+  // Jam di bar status
+  const jam = document.getElementById('jam');
+  const tik = () => { const d = new Date(); jam.textContent = String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0'); };
+  tik(); setInterval(tik, 15000);
+
+  // Warna bar status mengikuti tema aplikasi (disimpan aplikasi di localStorage yang sama)
+  const gelapSistem = matchMedia('(prefers-color-scheme: dark)');
+  const temaAplikasi = () => { try { return JSON.parse(localStorage.getItem('flutter.agrosync.tema') || 'null'); } catch (_) { return null; } };
+  const warnai = () => {
+    const t = temaAplikasi();
+    const gelap = t === 'gelap' || (t !== 'terang' && gelapSistem.matches);
+    ['sb', 'gestur', 'bilah'].forEach((id) => document.getElementById(id).classList.toggle('gelap', gelap));
+    document.querySelector('.layar').style.background = memuat.classList.contains('selesai') ? (gelap ? '#121714' : '#F7F9F7') : '#F7F9F7';
+  };
+  warnai();
+  addEventListener('storage', warnai);
+  gelapSistem.addEventListener('change', warnai);
+  setInterval(warnai, 1500);
+
+  // Tirai "membuka aplikasi" hilang saat Flutter sudah menggambar layar pertama
+  const selesai = () => { memuat.classList.add('selesai'); warnai(); };
+  let cek = 0, batas = 0;
+  const tungguAplikasi = () => {
+    clearInterval(cek); clearTimeout(batas);
+    cek = setInterval(() => {
+      let siap = false;
+      try { siap = !!iframe.contentDocument.querySelector('flutter-view canvas, flt-glass-pane canvas, flutter-view flt-canvas-container'); } catch (_) { siap = true; }
+      if (siap) { clearInterval(cek); clearTimeout(batas); setTimeout(selesai, 500); }
+    }, 200);
+    batas = setTimeout(() => { clearInterval(cek); selesai(); }, 15000);
+  };
+  tungguAplikasi();
+
+  // Mulai ulang: hapus data aplikasi (sesi, skenario, tema) lalu muat ulang
+  document.getElementById('ulang').addEventListener('click', () => {
+    try { Object.keys(localStorage).filter((k) => k.startsWith('flutter.')).forEach((k) => localStorage.removeItem(k)); } catch (_) { /* tidak apa-apa */ }
+    memuat.classList.remove('selesai');
+    iframe.src = 'app/?ulang=' + Date.now();
+    warnai();
+    setTimeout(tungguAplikasi, 300);
+  });
+})();
+</script>
+</body>
+</html>

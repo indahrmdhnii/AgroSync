@@ -8,8 +8,8 @@ def baca(n): return (src / n).read_text()
 def ke_style(t):
     # fill="var(--x)" -> style="fill:var(--x)" supaya didukung semua mesin browser
     return re.sub(r'(?<![\w-])(fill|stroke|stop-color)="(var\([^"]+\))"', r'style="\1:\2"', t)
-js = '\n'.join(ke_style(baca(n)) for n in ['art.js', 'hadiah.js', 'demo.js'])
-VERSI = '2.6.1'  # versi aplikasi di demo/ (ikut diperbarui saat demo dibangun ulang)
+js = '\n'.join(ke_style(baca(n)) for n in ['art.js', 'hp.js', 'kebun3d.js', 'hadiah.js', 'demo.js'])
+VERSI = '2.6.1'  # versi aplikasi di dist/demo/ (perbarui saat demo dibangun ulang)
 body = ke_style(baca('body.html')).replace('{{VERSI}}', VERSI)
 dobel = re.findall(r'<[a-zA-Z][^<>]*\bstyle="[^"]*"[^<>]*\bstyle="', js + body)
 if dobel:
@@ -17,7 +17,7 @@ if dobel:
 (src.parent / 'gabung.js').write_text(js)  # untuk cek sintaks: node --check gabung.js
 html = f'''<title>AgroSync</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="AgroSync: pantau kebun hidroponik dari handphone. Coba demo aplikasi versi terbaru langsung di browser.">
+<meta name="description" content="AgroSync: pantau kebun hidroponik dari handphone. Coba demo aplikasi dan kebun 3D yang bergerak bersamaan, atau buka aplikasi aslinya di browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
@@ -25,6 +25,7 @@ html = f'''<title>AgroSync</title>
 {baca('styles.css')}
 </style>
 {body}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {js}
 </script>

@@ -4,8 +4,8 @@
 const MISI = [
   { id: 'teman', nama: 'Kenalan sama pemandu', aks: 'caping', ke: 'pilih' },
   { id: 'bos', nama: 'Cek 3 masalah umum', aks: 'kacamata', ke: 'masalah' },
-  { id: 'siram', nama: 'Siram dari jauh di fitur', aks: 'gembor', ke: 'fitur' },
-  { id: 'tutorial', nama: 'Buka demo aplikasi', aks: 'bot', ke: 'coba' },
+  { id: 'siram', nama: 'Siram dari jauh di demo', aks: 'gembor', ke: 'demo' },
+  { id: 'tutorial', nama: 'Selesaikan demo 5 langkah', aks: 'bot', ke: 'demo' },
   { id: 'kolektor', nama: 'Coba semua fitur', aks: 'syal', ke: 'fitur' },
   { id: 'harian', nama: 'Ketuk 4 momen di Sehari bareng AgroSync', aks: 'bunga', ke: 'sehari' },
   { id: 'kepo', nama: 'Tanya 3 hal ke Tata & Ago', aks: 'medali', ke: 'faq' },
