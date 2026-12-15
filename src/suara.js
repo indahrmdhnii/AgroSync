@@ -1,7 +1,7 @@
 /* Efek suara dan efek klik.
    Suara dibuat langsung dengan Web Audio (tanpa berkas audio), baru menyala setelah pengunjung
    pertama kali mengetuk/menekan tombol, dan bisa dimatikan lewat tombol speaker (diingat di browser).
-   Efek klik: riak air dan tetesan kecil di titik ketuk. Dimatikan kalau pengguna memilih gerakan dikurangi. */
+   Efek klik: daun kecil bertebaran dari titik ketuk. Dimatikan kalau pengguna memilih gerakan dikurangi. */
 const SUARA = (() => {
   const KUNCI = 'agrosync-suara';
   const gerakKurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -74,30 +74,33 @@ const SUARA = (() => {
     try { BUNYI[nama](ctx.currentTime + .005); } catch (_) { /* tidak apa-apa */ }
   }
 
-  /* ------------------------------------------------ Efek klik: riak + tetesan */
-  const WARNA_TETES = ['#8EEDC7', '#6CC04A', '#3FB6E8', '#A5DC74'];
-  function riak(x, y, besar) {
+  /* ------------------------------------------------ Efek klik: daun bertebaran */
+  const WARNA_DAUN = ['#6CC04A', '#8EEDC7', '#A5DC74', '#4FBF7A'];
+  // Daun kecil terlempar dari titik ketuk, berputar, lalu melayang turun sambil bergoyang
+  function tebarDaun(x, y, banyak) {
     if (gerakKurang) return;
-    const r = document.createElement('span');
-    r.className = 'riak-klik';
-    r.style.left = `${x}px`; r.style.top = `${y}px`;
-    document.body.appendChild(r);
-    r.animate([
-      { transform: 'translate(-50%, -50%) scale(.2)', opacity: .9 },
-      { transform: `translate(-50%, -50%) scale(${besar ? 1.6 : 1})`, opacity: 0 },
-    ], { duration: besar ? 520 : 420, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => r.remove();
-    if (!besar) return;
-    for (let i = 0; i < 6; i++) {
-      const t = document.createElement('span');
-      t.className = 'tetes-klik';
-      t.style.background = WARNA_TETES[i % 4];
-      t.style.left = `${x}px`; t.style.top = `${y}px`;
-      document.body.appendChild(t);
-      const a = (i / 6) * Math.PI * 2 + Math.random() * .6, j = 22 + Math.random() * 16;
-      t.animate([
-        { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${Math.cos(a) * j}px), calc(-50% + ${Math.sin(a) * j}px)) scale(.3)`, opacity: 0 },
-      ], { duration: 460 + Math.random() * 120, easing: 'cubic-bezier(.2,.8,.4,1)' }).onfinish = () => t.remove();
+    const n = banyak ? 7 : 3, skala = banyak ? 1 : .75;
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('span');
+      d.className = 'daun-klik';
+      const w = WARNA_DAUN[(i + Math.floor(Math.random() * 4)) % 4];
+      d.innerHTML = `<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7C9-2 21-2 25 7 21 16 9 16 1 7Z" fill="${w}"/><path d="M3 7h19" stroke="rgba(0,0,0,.18)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+      d.style.left = `${x}px`; d.style.top = `${y}px`;
+      document.body.appendChild(d);
+      // sudut condong ke atas supaya daun "meloncat" lalu jatuh
+      // dekat tepi atas layar (mis. navbar): sebar ke bawah supaya tidak keluar layar
+      const arah = y < 110 ? Math.PI / 2 : -Math.PI / 2;
+      const a = arah + (i / (n - 1 || 1) - .5) * Math.PI * 1.3 + (Math.random() - .5) * .4;
+      const j = (34 + Math.random() * 26) * skala, dx = Math.cos(a) * j, dy = Math.sin(a) * j;
+      const goyang = (Math.random() < .5 ? -1 : 1) * (10 + Math.random() * 12) * skala;
+      const putar = (Math.random() < .5 ? -1 : 1) * (200 + Math.random() * 260);
+      const s0 = (.7 + Math.random() * .35) * skala;
+      d.animate([
+        { transform: `translate(-50%, -50%) rotate(${Math.random() * 360}deg) scale(${s0 * .4})`, opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${putar * .45}deg) scale(${s0})`, opacity: 1, offset: .35 },
+        { transform: `translate(calc(-50% + ${dx + goyang}px), calc(-50% + ${dy + 26 * skala}px)) rotate(${putar * .75}deg) scale(${s0})`, opacity: .9, offset: .7 },
+        { transform: `translate(calc(-50% + ${dx - goyang * .4}px), calc(-50% + ${dy + 52 * skala}px)) rotate(${putar}deg) scale(${s0 * .9})`, opacity: 0 },
+      ], { duration: 950 + Math.random() * 350, easing: 'cubic-bezier(.22,.7,.35,1)' }).onfinish = () => d.remove();
     }
   }
 
@@ -143,12 +146,12 @@ const SUARA = (() => {
     addEventListener('pointerdown', izinkan, { capture: true, passive: true });
     addEventListener('keydown', izinkan, { capture: true, passive: true });
 
-    // Riak di titik ketuk (lebih besar + tetesan di elemen yang bisa diklik)
+    // Daun bertebaran di titik ketuk (lebih banyak di elemen yang bisa diklik)
     addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || !e.isPrimary) return;
       const el = e.target instanceof Element ? e.target : null;
       if (!el || el.closest('input[type="range"], input[type="text"], textarea, select, canvas')) return;
-      riak(e.clientX, e.clientY, !!el.closest(INTERAKTIF));
+      tebarDaun(e.clientX, e.clientY, !!el.closest(INTERAKTIF));
     }, { capture: true, passive: true });
 
     // Bunyi saat klik (termasuk lewat keyboard)
