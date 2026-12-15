@@ -963,7 +963,7 @@ html.kunci-gulir { overflow: hidden; }
 .ikon-tema .bulan { opacity: 0; transform: rotate(-90deg) scale(.3); }
 :root[data-theme="dark"] .ikon-tema .matahari { opacity: 0; transform: rotate(90deg) scale(.3); }
 :root[data-theme="dark"] .ikon-tema .bulan { opacity: 1; transform: none; }
-:root[data-theme="dark"] @media (prefers-reduced-motion: reduce) { .ikon-tema .matahari, .ikon-tema .bulan { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ikon-tema .matahari, .ikon-tema .bulan { transition: none; } }
 @media (max-width: 400px) { .pov-toggle button { padding: 0 11px; font-size: 14px; } }
 
 /* Pot mini di navbar */
@@ -1275,3 +1275,20 @@ html.kunci-gulir { overflow: hidden; }
 .daun-klik svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
 .tombol:active { transform: scale(.96); }
 @media (prefers-reduced-motion: reduce) { .ikon-suara .gelombang, .ikon-suara .silang, .saklar-hp, .saklar-hp::after { transition: none; } .tombol:active { transform: none; } }
+/* Navbar di layar tanggung (tablet landscape, laptop kecil): rapatkan supaya tidak melebar keluar layar */
+@media (min-width: 861px) and (max-width: 1140px) {
+  .nav .wadah { gap: 6px; }
+  .nav-tautan { gap: 0; }
+  .nav-tautan a { padding: 0 9px; font-size: 15px; }
+  .pot-nav, .tombol-tema, .tombol-suara, .ganti-bahasa { margin-left: 0; }
+  .ganti-bahasa { padding: 0 10px 0 8px; }
+}
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav .tombol-nav { display: none; }
+}
+/* HP sangat sempit (≤ 360px): rapatkan baris navbar supaya hamburger tidak keluar layar */
+@media (max-width: 360px) {
+  .nav .wadah { gap: 8px; }
+  .hamburger { margin-left: 4px; width: 44px; height: 44px; }
+  .tombol-tema { margin-left: 0; }
+}
