@@ -218,6 +218,7 @@ function tampilkanHadiah() {
   el.hidden = false; el.classList.remove('keluar'); void el.offsetWidth; el.classList.add('masuk');
   const r = document.getElementById('pencapaian-ikon').getBoundingClientRect();
   percikDaun(r.left + r.width / 2, r.top + r.height / 2, 12);
+  SUARA.main('sukses');
   let sisa = 4200, mulaiT = Date.now(), t = 0;
   const lanjut = () => { t = setTimeout(() => {
     el.classList.add('keluar');

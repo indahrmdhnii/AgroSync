@@ -11,7 +11,7 @@ import re, sys, json, pathlib, subprocess, tempfile
 akar = pathlib.Path(__file__).resolve().parent
 src_id = pathlib.Path(sys.argv[1]); out_en = pathlib.Path(sys.argv[2])
 out_id = out_en.parent / 'id' / out_en.name
-BERKAS_JS = ['art.js', 'hp.js', 'kebun3d.js', 'hadiah.js', 'demo.js', 'tim.js', 'bahasa.js']
+BERKAS_JS = ['suara.js', 'art.js', 'hp.js', 'kebun3d.js', 'hadiah.js', 'demo.js', 'tim.js', 'bahasa.js']
 
 IKON_BOLA = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8">'
              '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9s1.3-6.3 3.9-9Z"/></g></svg>')

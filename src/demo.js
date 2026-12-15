@@ -257,6 +257,7 @@ function selesaiPompa(m) {
     animasi('ph', 6.4, 1200);
     Object.assign(S, { status: 'normal', pesanBalon: 'Air sudah penuh lagi. Kebunmu kembali sehat.', notif: false });
     if (S.siA !== 'sembunyi') { S.siA = 'senang'; if (S.mode3d === 'webgl') Kebun3D.efek('konfeti'); }
+    SUARA.main('kilau');
   }
   S.fokus = 'bak';
   hpToast(`${m.nama} selesai. Air di bak ${Math.round(S.levelAir)}%.`);
@@ -1504,6 +1505,7 @@ function mulai() {
   pasangPowerUp();
   pasangPilih();
   pasangTema();
+  SUARA.pasang();
   pasangHadiah();
   pasangPenunjuk();
   pasangKebunMini();

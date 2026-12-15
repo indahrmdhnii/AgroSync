@@ -536,6 +536,12 @@ TEKS = {
 "Baru": "New",
 "Stiker terkunci": "Locked sticker",
 "Menyiapkan…": "Preparing…",
+# --- Efek suara
+"Matikan suara": "Mute sounds",
+"Nyalakan suara": "Turn sounds on",
+"Suara nyala": "Sound on",
+"Suara mati": "Sound off",
+"Efek suara": "Sound effects",
 }
 
 # Penggantian mentah (substring sumber apa adanya), untuk kalimat yang dirakit dari potongan ${...},
